@@ -97,9 +97,9 @@ export default function Home() {
   ]
 
   const partners = [
-    'Pilot Light Foundation',
-    'Uganda Disability Union',
-    'Ministry of Gender',
+    { name: 'Pilot Light Foundation', logo: '/images/pilot image.png' },
+    { name: 'Uganda Disability Union', logo: '/images/nudipu-logo.png' },
+    { name: 'Ministry of Gender', logo: '/images/1140.png' },
   ]
 
   return (
@@ -323,20 +323,44 @@ export default function Home() {
       </section>
 
       {/* ── PARTNERS ── */}
-      <section className="w-full py-12 border-y border-border bg-background">
+      <section className="w-full py-14 border-y border-border bg-linear-to-b from-background via-orange-50/40 to-background dark:via-card/20">
         <div className="container mx-auto px-4">
           <FadeIn>
-            <p className="text-center text-sm text-muted-foreground font-semibold uppercase tracking-widest mb-8">
+            <p className="text-center text-xs text-muted-foreground font-semibold uppercase tracking-[0.22em] mb-3">
               Trusted Partners & Supporters
             </p>
-            <div className="flex flex-wrap justify-center items-center gap-6 md:gap-10">
-              {partners.map((partner, i) => (
-                <FadeUp key={partner} delay={i * 80}>
-                  <span className="text-sm font-semibold text-muted-foreground/70 hover:text-foreground transition-colors">
-                    {partner}
-                  </span>
-                </FadeUp>
-              ))}
+            <h3 className="text-center text-2xl md:text-3xl font-bold text-foreground mb-9">
+              Organizations We Work With
+            </h3>
+            <style>{`
+              @keyframes partnersMarquee {
+                0% { transform: translateX(0); }
+                100% { transform: translateX(-50%); }
+              }
+            `}</style>
+            <div className="relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+              <div
+                className="group flex items-center gap-8 md:gap-12 w-max"
+                style={{ animation: 'partnersMarquee 28s linear infinite' }}
+              >
+                {[...partners, ...partners].map((partner, i) => (
+                  <FadeUp key={`${partner.name}-${i}`} delay={i * 60}>
+                    <div className="flex flex-col items-center gap-3 min-w-[170px] px-1">
+                      <div className="relative w-20 h-20 md:w-24 md:h-24 overflow-hidden transition-all duration-300 grayscale opacity-80 hover:grayscale-0 hover:opacity-100 hover:scale-105">
+                        <Image
+                          src={partner.logo}
+                          alt={`${partner.name} logo`}
+                          fill
+                          className="object-contain"
+                        />
+                      </div>
+                      <span className="text-sm md:text-base font-medium text-muted-foreground/90 text-center">
+                        {partner.name}
+                      </span>
+                    </div>
+                  </FadeUp>
+                ))}
+              </div>
             </div>
           </FadeIn>
         </div>

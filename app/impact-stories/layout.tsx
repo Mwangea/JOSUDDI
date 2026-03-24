@@ -1,9 +1,14 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Impact Stories - Success Stories from PWDs',
-  description: 'Read inspiring success stories from persons with disabilities whose lives have been transformed through JOSUDDI\'s programs and support.',
-  keywords: 'disability success stories, PWD testimonials, JOSUDDI impact, lives changed',
+  title: 'Impact Stories - JOSUDDI Success Stories',
+  description:
+    "Read inspiring success stories and testimonials from PWDs whose lives have been transformed through JOSUDDI programs.",
+  openGraph: {
+    title: 'Impact Stories - JOSUDDI Success Stories',
+    description:
+      'Inspiring stories of PWDs transforming their lives through our programs.',
+  },
 }
 
 export default function ImpactStoriesLayout({

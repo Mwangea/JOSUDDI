@@ -74,8 +74,8 @@ export default function Contact() {
     {
       icon: Phone,
       label: 'Phone',
-      value: '+256 772 888 272 | +256 705 959 114',
-      href: 'tel:+256772888272',
+      value: '0758311071 | +254758311071',
+      href: 'tel:+254758311071',
     },
     {
       icon: Mail,
@@ -94,7 +94,7 @@ export default function Contact() {
   const formFields = [
     { id: 'name', label: 'Full Name', type: 'text', placeholder: 'Your full name', required: true },
     { id: 'email', label: 'Email Address', type: 'email', placeholder: 'your@email.com', required: true },
-    { id: 'phone', label: 'Phone Number', type: 'tel', placeholder: '+256 XXX XXX XXX', required: false },
+    { id: 'phone', label: 'Phone Number', type: 'tel', placeholder: '0758311071 or +254758311071', required: false },
     { id: 'subject', label: 'Subject', type: 'text', placeholder: 'What is this about?', required: false },
   ]
 
@@ -103,9 +103,9 @@ export default function Contact() {
       <Header />
 
       {/* ── HERO ── */}
-      <section className="w-full py-16 md:py-24 bg-gradient-to-br from-primary/5 to-accent/5 border-b border-border overflow-hidden relative">
+      <section className="w-full py-12 sm:py-14 md:py-24 bg-gradient-to-br from-primary/5 to-accent/5 border-b border-border overflow-hidden relative">
         <div className="absolute -top-16 -right-16 w-72 h-72 rounded-full bg-primary/8 blur-3xl pointer-events-none" />
-        <div className="container mx-auto px-4">
+        <div className="container mx-auto px-4 sm:px-6">
           <style>{`
             @keyframes heroFadeUp {
               from { opacity: 0; transform: translateY(36px); }
@@ -113,19 +113,19 @@ export default function Contact() {
             }
           `}</style>
           <span
-            className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6"
+            className="inline-block px-3 sm:px-4 py-1.5 rounded-full bg-primary/10 text-primary text-xs sm:text-sm font-semibold mb-4 sm:mb-6"
             style={{ animation: 'heroFadeUp 0.6s ease 0.1s both' }}
           >
             We'd Love to Hear From You
           </span>
           <h1
-            className="text-4xl md:text-5xl font-bold text-foreground mb-6 text-balance"
+            className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 sm:mb-6 text-balance"
             style={{ animation: 'heroFadeUp 0.7s ease 0.2s both' }}
           >
             Get In Touch
           </h1>
           <p
-            className="text-xl text-muted-foreground max-w-3xl text-balance"
+            className="text-base sm:text-lg md:text-xl text-muted-foreground max-w-3xl text-balance"
             style={{ animation: 'heroFadeUp 0.7s ease 0.35s both' }}
           >
             Have questions, want to support our cause, or need assistance?
@@ -135,15 +135,15 @@ export default function Contact() {
       </section>
 
       {/* ── CONTACT SECTION ── */}
-      <section className="w-full py-16 md:py-20">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+      <section className="w-full py-12 sm:py-14 md:py-20">
+        <div className="container mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 sm:gap-10 lg:gap-12">
 
             {/* ── LEFT: Contact Info ── */}
-            <div className="space-y-6">
+            <div className="space-y-5 sm:space-y-6">
               <SlideIn from="left">
-                <h2 className="text-2xl font-bold text-foreground">Contact Information</h2>
-                <p className="text-muted-foreground text-sm mt-1">
+                <h2 className="text-xl sm:text-2xl font-bold text-foreground">Contact Information</h2>
+                <p className="text-muted-foreground text-sm mt-1 max-w-prose">
                   Find us in Kampala, Mukono, and Wakiso or reach out digitally.
                 </p>
               </SlideIn>
@@ -154,23 +154,23 @@ export default function Contact() {
                   const Icon = item.icon
                   return (
                     <FadeUp key={item.label} delay={i * 100 + 100}>
-                      <div className="flex gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary transition-colors duration-200">
+                      <div className="flex gap-3 sm:gap-4 p-4 rounded-xl border border-border bg-card hover:border-primary transition-colors duration-200">
                         <BounceIn delay={i * 100 + 200}>
                           <div className="flex items-center justify-center h-10 w-10 rounded-lg bg-primary/10 shrink-0">
                             <Icon size={20} className="text-primary" />
                           </div>
                         </BounceIn>
-                        <div>
+                        <div className="min-w-0">
                           <h3 className="font-semibold text-foreground text-sm mb-0.5">{item.label}</h3>
                           {item.href ? (
                             <a
                               href={item.href}
-                              className="text-muted-foreground hover:text-primary transition-colors text-sm"
+                              className="text-muted-foreground hover:text-primary transition-colors text-sm break-words"
                             >
                               {item.value}
                             </a>
                           ) : (
-                            <p className="text-muted-foreground text-sm">{item.value}</p>
+                            <p className="text-muted-foreground text-sm break-words">{item.value}</p>
                           )}
                         </div>
                       </div>
@@ -181,14 +181,14 @@ export default function Contact() {
 
               {/* Office hours */}
               <FadeUp delay={450}>
-                <div className="p-6 rounded-xl border border-border bg-primary/5 border-l-4 border-l-primary">
+                <div className="p-4 sm:p-6 rounded-xl border border-border bg-primary/5 border-l-4 border-l-primary">
                   <div className="flex items-center gap-2 mb-4">
                     <Clock size={18} className="text-primary" />
                     <h3 className="font-semibold text-foreground">Office Hours</h3>
                   </div>
                   <ul className="space-y-2.5">
                     {officeHours.map((row, i) => (
-                      <li key={i} className="flex justify-between text-sm">
+                      <li key={i} className="flex justify-between gap-3 text-sm">
                         <span className="text-muted-foreground">{row.day}</span>
                         <span className={`font-medium ${row.time === 'Closed' ? 'text-destructive' : 'text-foreground'}`}>
                           {row.time}
@@ -202,10 +202,10 @@ export default function Contact() {
 
             {/* ── RIGHT: Form ── */}
             <SlideIn from="right" className="lg:col-span-2">
-              <div className="p-8 rounded-2xl border border-border bg-muted/30">
+              <div className="p-4 sm:p-6 md:p-8 rounded-2xl border border-border bg-muted/30">
                 <FadeUp>
-                  <h2 className="text-2xl font-bold text-foreground mb-2">Send us a Message</h2>
-                  <p className="text-muted-foreground text-sm mb-8">
+                  <h2 className="text-xl sm:text-2xl font-bold text-foreground mb-2">Send us a Message</h2>
+                  <p className="text-muted-foreground text-sm mb-6 sm:mb-8">
                     Fill in the form below and we'll get back to you within 24 hours.
                   </p>
                 </FadeUp>
@@ -230,7 +230,7 @@ export default function Contact() {
                           onChange={handleChange}
                           required={field.required}
                           placeholder={field.placeholder}
-                          className="w-full px-4 py-2.5 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-shadow"
+                          className="w-full min-w-0 px-4 py-2.5 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary transition-shadow"
                         />
                       </div>
                     </FadeUp>
@@ -253,7 +253,7 @@ export default function Contact() {
                         required
                         rows={6}
                         placeholder="Tell us your message, question, or how you'd like to support..."
-                        className="w-full px-4 py-2.5 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none transition-shadow"
+                        className="w-full min-w-0 px-4 py-2.5 rounded-lg border border-input bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary resize-none transition-shadow"
                       />
                     </div>
                   </FadeUp>
@@ -287,7 +287,7 @@ export default function Contact() {
                     <Button
                       type="submit"
                       disabled={isLoading}
-                      className="w-full bg-primary hover:bg-primary/90 text-base h-11"
+                      className="w-full bg-primary hover:bg-primary/90 text-sm sm:text-base h-11"
                     >
                       {isLoading ? (
                         <>

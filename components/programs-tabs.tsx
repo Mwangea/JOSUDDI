@@ -3,13 +3,7 @@
 import { useSearchParams } from 'next/navigation'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import Image from 'next/image'
-import {
-  FadeUp,
-  FadeIn,
-  SlideIn,
-  ScaleIn,
-  BounceIn,
-} from '@/components/animations'
+import { FadeUp, FadeIn, SlideIn, ScaleIn, BounceIn } from '@/components/animations'
 
 const programs = [
     {
@@ -93,70 +87,78 @@ export function ProgramsTabs() {
     <FadeIn>
       <Tabs defaultValue={defaultTab} className="w-full">
         <FadeUp>
-          <TabsList className="grid w-full grid-cols-2 md:grid-cols-4 mb-8">
+          <TabsList className="mb-10 grid h-auto w-full grid-cols-2 gap-2 rounded-2xl bg-muted/60 p-2 md:grid-cols-4">
             {programs.map((program) => (
-              <TabsTrigger key={program.id} value={program.id}>
-                <span className="hidden sm:inline">{program.title.split(' ')[0]}</span>
-                <span className="sm:hidden text-xs">{program.title.split(' ')[0]}</span>
+              <TabsTrigger
+                key={program.id}
+                value={program.id}
+                className="rounded-xl border border-transparent px-3 py-2.5 text-sm font-semibold text-muted-foreground transition-all data-[state=active]:border-border data-[state=active]:bg-background data-[state=active]:text-foreground data-[state=active]:shadow-sm"
+              >
+                <span className="truncate">{program.title}</span>
               </TabsTrigger>
             ))}
           </TabsList>
         </FadeUp>
 
         {programs.map((program) => (
-          <TabsContent key={program.id} value={program.id} className="space-y-8">
-            <SlideIn from="left">
-              <h2 className="text-3xl font-bold text-foreground mb-1">{program.title}</h2>
-              <p className="text-base text-accent font-semibold">{program.short}</p>
-            </SlideIn>
+          <TabsContent key={program.id} value={program.id} className="space-y-8 rounded-2xl border border-border bg-card p-5 md:p-8">
+            <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+              <div className="space-y-6 lg:col-span-7">
+                <SlideIn from="left">
+                  <h2 className="mb-2 text-3xl font-bold text-foreground">{program.title}</h2>
+                  <p className="text-sm font-semibold uppercase tracking-wide text-primary">{program.short}</p>
+                </SlideIn>
 
-            <ScaleIn>
-              <div className="relative h-80 rounded-2xl overflow-hidden border border-border shadow-lg">
-                <Image src={program.image} alt={program.imageAlt} fill className="object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
-              </div>
-            </ScaleIn>
+                <FadeUp delay={100}>
+                  <div>
+                    <h3 className="mb-4 text-xl font-semibold text-foreground">Overview</h3>
+                    <p className="text-lg leading-relaxed text-muted-foreground">{program.overview}</p>
+                  </div>
+                </FadeUp>
 
-            <FadeUp delay={100}>
-              <div>
-                <h3 className="text-xl font-semibold text-foreground mb-4">Overview</h3>
-                <p className="text-muted-foreground text-lg leading-relaxed">{program.overview}</p>
-              </div>
-            </FadeUp>
-
-            <div>
-              <FadeUp delay={150}>
-                <h3 className="text-xl font-semibold text-foreground mb-6">Key Benefits</h3>
-              </FadeUp>
-              <ul className="space-y-3 mb-8">
-                {program.benefits.map((benefit, idx) => (
-                  <FadeUp key={idx} delay={idx * 80 + 200}>
-                    <li className="flex gap-3">
-                      <BounceIn delay={idx * 80 + 250}>
-                        <span className="inline-flex items-center justify-center h-6 w-6 rounded-full bg-primary/20 text-primary flex-shrink-0 text-sm font-semibold">
-                          ✓
-                        </span>
-                      </BounceIn>
-                      <span className="text-muted-foreground">{benefit}</span>
-                    </li>
+                <div>
+                  <FadeUp delay={150}>
+                    <h3 className="mb-5 text-xl font-semibold text-foreground">Key Benefits</h3>
                   </FadeUp>
-                ))}
-              </ul>
-            </div>
+                  <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
+                    {program.benefits.map((benefit, idx) => (
+                      <FadeUp key={idx} delay={idx * 70 + 180}>
+                        <li className="flex h-full gap-3 rounded-xl border border-border bg-background p-3">
+                          <BounceIn delay={idx * 70 + 230}>
+                            <span className="inline-flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/20 text-sm font-semibold text-primary">
+                              ✓
+                            </span>
+                          </BounceIn>
+                          <span className="text-sm text-muted-foreground md:text-base">{benefit}</span>
+                        </li>
+                      </FadeUp>
+                    ))}
+                  </ul>
+                </div>
+              </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <SlideIn from="left" delay={100}>
-                <div className="h-full p-6 rounded-xl border border-border bg-primary/5 border-l-4 border-l-primary">
-                  <h4 className="font-semibold text-foreground mb-2">Our Impact</h4>
-                  <p className="text-muted-foreground">{program.impact}</p>
-                </div>
-              </SlideIn>
-              <SlideIn from="right" delay={100}>
-                <div className="h-full p-6 rounded-xl border border-border bg-muted/30 border-l-4 border-l-primary/40">
-                  <h4 className="font-semibold text-foreground mb-2">Target Beneficiaries</h4>
-                  <p className="text-muted-foreground">{program.target}</p>
-                </div>
-              </SlideIn>
+              <div className="space-y-5 lg:col-span-5">
+                <ScaleIn>
+                  <div className="relative h-72 overflow-hidden rounded-2xl border border-border shadow-md md:h-80">
+                    <Image src={program.image} alt={program.imageAlt} fill className="object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent" />
+                  </div>
+                </ScaleIn>
+
+                <SlideIn from="right" delay={100}>
+                  <div className="h-full rounded-xl border border-border bg-primary/5 p-6">
+                    <h4 className="mb-2 font-semibold text-foreground">Our Impact</h4>
+                    <p className="text-muted-foreground">{program.impact}</p>
+                  </div>
+                </SlideIn>
+
+                <SlideIn from="right" delay={150}>
+                  <div className="h-full rounded-xl border border-border bg-muted/30 p-6">
+                    <h4 className="mb-2 font-semibold text-foreground">Target Beneficiaries</h4>
+                    <p className="text-muted-foreground">{program.target}</p>
+                  </div>
+                </SlideIn>
+              </div>
             </div>
           </TabsContent>
         ))}

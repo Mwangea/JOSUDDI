@@ -1,17 +1,9 @@
 
 import type { Metadata } from 'next'
-import Image from 'next/image'
 import { Header } from '@/components/header'
 import { Footer } from '@/components/footer'
 import { CTASection } from '@/components/cta-section'
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
-import {
-  FadeUp,
-  FadeIn,
-  SlideIn,
-  ScaleIn,
-  BounceIn,
-} from '@/components/animations'
+import { FadeUp, ScaleIn, BounceIn } from '@/components/animations'
 import { ProgramsTabs } from '@/components/programs-tabs'
 import { Suspense } from 'react'
 
@@ -26,7 +18,6 @@ export const metadata: Metadata = {
 }
 
 export default function Programs() {
-  
   const steps = [
     {
       number: '1',
@@ -45,72 +36,94 @@ export default function Programs() {
     },
   ]
 
+  const impactStats = [
+    { label: 'PWDs Supported', value: '1,000+' },
+    { label: 'Districts Reached', value: '3' },
+    { label: 'Core Programs', value: '4' },
+    { label: 'Community Groups', value: '70+' },
+  ]
+
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <Header />
 
-      {/* ── HERO ── */}
-      <section className="w-full py-16 md:py-24 bg-gradient-to-br from-primary/5 to-accent/5 border-b border-border overflow-hidden relative">
-        <div className="absolute -top-16 -right-16 w-72 h-72 rounded-full bg-primary/8 blur-3xl pointer-events-none" />
+      <section className="relative w-full overflow-hidden border-b border-border bg-gradient-to-b from-primary/10 via-background to-background py-16 md:py-24">
+        <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-primary/20 blur-3xl" />
+        <div className="pointer-events-none absolute -right-20 bottom-6 h-64 w-64 rounded-full bg-accent/30 blur-3xl" />
+
         <div className="container mx-auto px-4">
-          <style>{`
-            @keyframes heroFadeUp {
-              from { opacity: 0; transform: translateY(36px); }
-              to   { opacity: 1; transform: translateY(0); }
-            }
-          `}</style>
-          <span
-            className="inline-block px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-semibold mb-6"
-            style={{ animation: 'heroFadeUp 0.6s ease 0.1s both' }}
-          >
-            What We Do
-          </span>
-          <h1
-            className="text-4xl md:text-5xl font-bold text-foreground mb-6 text-balance"
-            style={{ animation: 'heroFadeUp 0.7s ease 0.2s both' }}
-          >
-            Our Programs for PWDs in Uganda
-          </h1>
-          <p
-            className="text-xl text-muted-foreground max-w-3xl text-balance"
-            style={{ animation: 'heroFadeUp 0.7s ease 0.35s both' }}
-          >
-            JOSUDDI supports over 1,000 PWDs across Kampala, Mukono, and Wakiso through savings groups,
-            entrepreneurship training, advocacy, and direct disability support. Building lasting economic
-            independence from the ground up.
-          </p>
+          <div className="grid items-center gap-10 lg:grid-cols-12">
+            <FadeUp className="lg:col-span-7">
+              <span className="mb-5 inline-flex items-center rounded-full border border-primary/20 bg-primary/10 px-4 py-1.5 text-sm font-semibold text-primary">
+                Inclusive Programs
+              </span>
+              <h1 className="mb-5 text-4xl font-bold leading-tight text-foreground md:text-5xl">
+                Practical Programs that Turn Support into Long-Term Independence
+              </h1>
+              <p className="max-w-2xl text-lg text-muted-foreground md:text-xl">
+                We equip Persons with Disabilities with savings structures, enterprise support, advocacy,
+                and social protection pathways across Kampala, Mukono, and Wakiso.
+              </p>
+            </FadeUp>
+
+            <ScaleIn className="lg:col-span-5">
+              <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
+                <p className="text-sm font-semibold uppercase tracking-wide text-primary">Program Focus</p>
+                <div className="mt-4 space-y-4">
+                  <div className="rounded-xl border border-border bg-background p-4">
+                    <p className="text-sm text-muted-foreground">Economic Empowerment</p>
+                    <p className="text-lg font-semibold text-foreground">Savings Groups and Small Business Growth</p>
+                  </div>
+                  <div className="rounded-xl border border-border bg-background p-4">
+                    <p className="text-sm text-muted-foreground">Social Inclusion</p>
+                    <p className="text-lg font-semibold text-foreground">Advocacy, Awareness, and Direct Disability Support</p>
+                  </div>
+                </div>
+              </div>
+            </ScaleIn>
+          </div>
+
+          <div className="mt-10 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {impactStats.map((stat, i) => (
+              <FadeUp key={stat.label} delay={i * 120}>
+                <div className="rounded-xl border border-border bg-card/80 p-4 backdrop-blur">
+                  <p className="text-2xl font-bold text-foreground">{stat.value}</p>
+                  <p className="text-sm text-muted-foreground">{stat.label}</p>
+                </div>
+              </FadeUp>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ── PROGRAMS TABS ── */}
       <section className="w-full py-16 md:py-20">
         <div className="container mx-auto px-4">
           <Suspense fallback={<div className="h-96 animate-pulse bg-muted rounded-xl" />}>
-      <ProgramsTabs />
-    </Suspense>
+            <ProgramsTabs />
+          </Suspense>
         </div>
       </section>
 
-      {/* ── HOW TO GET INVOLVED ── */}
-      <section className="w-full py-16 md:py-20 bg-muted/30 border-y border-border">
+      <section className="w-full border-y border-border bg-muted/20 py-16 md:py-20">
         <div className="container mx-auto px-4">
           <FadeUp className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-foreground mb-3">How to Get Involved</h2>
-            <p className="text-muted-foreground max-w-xl mx-auto">
-              Getting started is simple. Three steps stand between you and a community that has your back.
+            <h2 className="mb-3 text-3xl font-bold text-foreground">How to Get Involved</h2>
+            <p className="mx-auto max-w-2xl text-muted-foreground">
+              Your journey starts with one conversation and grows into practical, tailored support.
             </p>
           </FadeUp>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             {steps.map((step, i) => (
               <FadeUp key={step.number} delay={i * 150}>
-                <div className="group rounded-xl border border-border bg-background p-8 text-center hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+                <div className="group relative rounded-2xl border border-border bg-background p-7 transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+                  <div className="absolute inset-x-0 top-0 h-1 rounded-t-2xl bg-gradient-to-r from-primary/70 via-primary to-accent/70 opacity-70 transition-opacity group-hover:opacity-100" />
                   <BounceIn delay={i * 150 + 200}>
-                    <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-primary/10 text-primary text-2xl font-bold mb-4 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                    <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-lg font-bold text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
                       {step.number}
                     </div>
                   </BounceIn>
-                  <h3 className="text-xl font-semibold text-foreground mb-3">{step.title}</h3>
+                  <h3 className="mb-3 text-xl font-semibold text-foreground">{step.title}</h3>
                   <p className="text-muted-foreground">{step.description}</p>
                 </div>
               </FadeUp>
@@ -119,7 +132,6 @@ export default function Programs() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
       <ScaleIn>
         <CTASection
           title="Ready to Transform Your Life?"

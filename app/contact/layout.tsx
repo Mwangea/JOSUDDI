@@ -1,11 +1,15 @@
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Contact JOSUDDI - Get Involved',
-  description: 'Contact JOSUDDI in Kampala, Wakiso, Uganda. Reach out to donate, partner with us, or seek support for PWDs.',
+  title: 'Contact JOSUDDI - Get In Touch',
+  description:
+    'Contact JOSUDDI in Kampala, Nabweru, and Wakiso Districts, Uganda. Reach out for support, partnerships, donations, or volunteer opportunities.',
+  keywords:
+    'contact JOSUDDI, disability support Uganda, PWD support Kampala, NGO contact Uganda, volunteer JOSUDDI',
   openGraph: {
-    title: 'Contact JOSUDDI - Get Involved',
-    description: 'Contact JOSUDDI in Kampala, Wakiso, Uganda. Reach out to donate, partner with us, or seek support.',
+    title: 'Contact JOSUDDI - Get In Touch',
+    description:
+      'Reach JOSUDDI for disability support, partnerships, donations, and community engagement in Uganda.',
   },
 }
 

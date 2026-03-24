@@ -20,7 +20,7 @@ const socialLinks = [
     icon: FaFacebook,
   },
   {
-    href: 'https://wa.me/256772888272',
+    href: 'https://wa.me/254758311071',
     label: 'WhatsApp',
     icon: FaWhatsapp,
   },
@@ -113,10 +113,10 @@ export function Footer() {
                 <li className="flex gap-2 text-muted-foreground">
                   <Phone size={16} className="mt-0.5 shrink-0 text-primary" />
                   <a
-                    href="tel:+256772888272"
+                    href="tel:+254758311071"
                     className="hover:text-primary transition-colors"
                   >
-                    +256 772 888 272 | +256 705 959 114
+                    0758311071 | +254758311071
                   </a>
                 </li>
 
